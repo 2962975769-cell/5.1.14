@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gui.main_window import MainWindow
 from database.db_manager import DatabaseManager
 from utils.config import Config
+from services.service_factory import init_service_factory
 
 def main():
     """主程序入口"""
@@ -18,6 +19,9 @@ def main():
     # 初始化数据库
     db_manager = DatabaseManager()
     db_manager.init_database()
+    
+    # 初始化服务工厂
+    init_service_factory(db_manager)
     
     # 创建应用
     app = QApplication(sys.argv)
